@@ -1,0 +1,15 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema.json",
+  "mcpServers": {
+    "code-review-graph": {
+      "command": "uvx",
+      "args": [
+        "code-review-graph",
+        "serve"
+      ]
+    }
+  },
+  "_agentStack": {
+    "note": "agent-stack manages the servers it added (e.g. code-review-graph); your own entries are preserved. audit tracks the active tool-def budget (≤10K tokens after Tool Search filtering)."
+  }
+}

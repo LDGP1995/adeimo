@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background: #18164b;
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.adeimo-h2 {
+  font-family: Archivo, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.7rem, 4vw, 2.9rem);
+  line-height: 1.05;
+}
+
+@keyframes adeimoRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.adeimo-rise {
+  animation: adeimoRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.adeimo-page {
+  animation: pageIn 0.45s ease both;
+}
+
+.adeimo-pattern {
+  position: absolute;
+  inset: 0;
+  background-size: 260px;
+  background-repeat: repeat;
+  animation: patShift 40s linear infinite;
+  pointer-events: none;
+}
+@keyframes patShift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 520px 520px;
+  }
+}
+
+.adeimo-bullseye {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.35));
+}
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ringPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes corePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+.adeimo-bullseye svg {
+  animation: spinSlow 60s linear infinite;
+}
+.ring {
+  animation: ringPulse 4s ease-in-out infinite;
+}
+.ring-0 {
+  animation-delay: 0s;
+}
+.ring-1 {
+  animation-delay: 0.4s;
+}
+.ring-2 {
+  animation-delay: 0.8s;
+}
+.ring-3 {
+  animation-delay: 1.2s;
+}
+.core {
+  animation: corePulse 2.6s ease-in-out infinite;
+}
+
+.adeimo-dots {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fdot {
+  position: absolute;
+  border-radius: 99px;
+  animation-name: floatY;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-26px);
+  }
+}
+
+.adeimo-navlink:hover {
+  color: #8ac6ff !important;
+}
+.adeimo-ghost:hover {
+  border-color: #8ac6ff !important;
+}
+.adeimo-card {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.adeimo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(24, 22, 75, 0.1);
+}
+
+/* ---- ally plates (pilares) ---- */
+.ally-plate {
+  background: #221f5e;
+  border: 1px solid #2c2972;
+  cursor: pointer;
+  border-top: 4px solid var(--accent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.ally-plate:hover {
+  transform: translateY(-6px);
+  background: #2c2972;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.ally-plate img {
+  transition: transform 0.25s ease;
+}
+.ally-plate:hover img {
+  transform: scale(1.06);
+}
+
+/* ---- footer ---- */
+.footer-cta {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.footer-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 55, 0, 0.35);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: #c9c7e8;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-bullet {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: #2c2972;
+  transition: background 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+.footer-link:hover {
+  color: #8ac6ff;
+  transform: translateX(4px);
+}
+.footer-link:hover .footer-bullet {
+  background: #d8ff9d;
+  transform: scale(1.4);
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #c9c7e8;
+  font-size: 0.95rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #221f5e;
+  border: 1px solid #2c2972;
+  color: #c9c7e8;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.footer-social:hover {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+.footer-social:hover .footer-ico {
+  background: var(--accent);
+  color: #18164b;
+  border-color: var(--accent);
+  transform: rotate(-6deg) scale(1.05);
+}
+
+@keyframes footDot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+.footer-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  display: inline-block;
+  animation: footDot 2.4s ease-in-out infinite;
+}
+
+.adeimo-marquee-mask {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.adeimo-track {
+  display: flex;
+  width: max-content;
+  animation: marquee linear infinite;
+}
+.adeimo-track-rev {
+  animation-direction: reverse;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.adeimo-marquee-mask:hover .adeimo-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adeimo-rise,
+  .adeimo-page,
+  .adeimo-pattern,
+  .adeimo-bullseye svg,
+  .ring,
+  .core,
+  .fdot,
+  .adeimo-track {
+    animation: none !important;
+  }
+  .fdot {
+    opacity: 0.35 !important;
+  }
+}

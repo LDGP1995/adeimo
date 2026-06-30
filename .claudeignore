@@ -1,0 +1,12 @@
+# agent-stack: keep large/irrelevant paths out of context
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.log
+*.lock
+.agent-stack.bak.*/
+*.mp4
+*.mov
+*.pdf

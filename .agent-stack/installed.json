@@ -1,0 +1,14 @@
+{
+  "version": "0.3.1",
+  "profile": "max",
+  "targets": [
+    "claude"
+  ],
+  "adapters": [
+    "code-review-graph",
+    "graphify",
+    "gbrain"
+  ],
+  "backupDir": "C:\\Users\\LuisGomezDomiNET\\Documents\\ADEIMO 1\\.agent-stack.bak.2026-06-30T19-39-36",
+  "installedAt": "2026-06-30T19:41:29.002Z"
+}
